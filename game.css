@@ -1,0 +1,38 @@
+/* Bordado Secreto: bastidor de bordar con números (modo claro y oscuro vienen de las variables del armazón) */
+.board { display: flex; flex-direction: column; gap: 6px; --p1: #6741D9; --p2: #E8590C; --p3: #2B8A3E; --line: color-mix(in srgb, var(--ink) 18%, transparent) }
+.pz-bar { display: flex; gap: 6px; justify-content: center; flex: none }
+.pz-bar .tool { min-height: 44px; min-width: 52px; padding: 4px 10px; border-radius: 14px; display: flex; gap: 6px; font-size: 14px;
+  box-shadow: 0 3px 0 var(--btn-edge) }
+.pz-bar .tool.on { background: var(--accent); color: var(--on-accent); box-shadow: 0 3px 0 var(--accent-edge) }
+.pz-bar .tool svg { width: 20px; height: 20px }
+.pz-bar .sw { width: 22px; height: 22px; border-radius: 6px; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line) }
+.k1 { --k: var(--p1) } .k2 { --k: var(--p2) } .k3 { --k: var(--p3) } .sw { background: var(--k) }
+.pz-wrap { flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; touch-action: none; -webkit-touch-callout: none }
+.pz-wrap.zoom { place-items: start; overflow: auto; touch-action: pan-x pan-y; overscroll-behavior: contain }
+.pz { display: grid; grid-template-columns: max-content repeat(var(--w), var(--cs)); grid-template-rows: max-content repeat(var(--h), var(--cs));
+  font: 800 clamp(10px, calc(var(--cs) * .5), 16px)/1.05 'Baloo 2', sans-serif; color: var(--ink) }
+.pz .corner, .pz .cc, .pz .rc { background: var(--tray) }
+.pz .corner { position: sticky; top: 0; left: 0; z-index: 3 }
+.pz .cc { position: sticky; top: 0; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 3px }
+.pz .rc { position: sticky; left: 0; z-index: 2; display: flex; justify-content: flex-end; align-items: center; gap: .3em; padding-right: 5px }
+.pz .cc:nth-child(odd) { background: color-mix(in srgb, var(--cell) 55%, var(--tray)) }
+.pz b { font-weight: 800 }
+.pz b[class^="k"] { color: #fff; background: var(--k); border-radius: 4px; padding: 0 .18em; margin: 1px 0; text-shadow: 0 1px 0 rgba(0,0,0,.25) }
+.pz b.q { color: var(--muted) }
+.pz .ok { opacity: .3 }
+.c { background: var(--cell); box-shadow: inset -1px -1px 0 var(--line); position: relative; cursor: pointer; transition: background .12s }
+.c.r5 { box-shadow: inset -2px -1px 0 color-mix(in srgb, var(--ink) 45%, transparent) }
+.c.b5 { box-shadow: inset -1px -2px 0 color-mix(in srgb, var(--ink) 45%, transparent) }
+.c.r5.b5 { box-shadow: inset -2px -2px 0 color-mix(in srgb, var(--ink) 45%, transparent) }
+.c.f1 { background: var(--p1) } .c.f2 { background: var(--p2) } .c.f3 { background: var(--p3) }
+.c.f1::after, .c.f2::after, .c.f3::after { content: ''; position: absolute; inset: 22%; border-radius: 2px; border: 1.5px dashed rgba(255,255,255,.4) }
+.c.x::before, .c.x::after, .c.m::before, .c.m::after { content: ''; position: absolute; left: 50%; top: 50%; width: 56%; height: 2.5px; border-radius: 2px;
+  background: var(--muted); transform: translate(-50%, -50%) rotate(45deg) }
+.c.x::after, .c.m::after { transform: translate(-50%, -50%) rotate(-45deg) }
+.c.m::before, .c.m::after { background: var(--bad) }
+/* dibujo terminado: sin rejilla ni cruces, solo la imagen */
+.pz.won .c { box-shadow: none; transition: background .5s }
+.pz.won .c.x, .pz.won .c.m, .pz.won .c:not(.f1):not(.f2):not(.f3) { background: transparent }
+.pz.won .c::before, .pz.won .c::after { display: none }
+.pz.won .cc, .pz.won .rc { opacity: 0; transition: opacity .4s }
+@media (prefers-reduced-motion: reduce) { .c, .pz.won .c, .pz.won .cc, .pz.won .rc { transition: none } }

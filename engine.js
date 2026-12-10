@@ -102,6 +102,39 @@ const PICS = [
   ['el Ventarrón', '.....#####.....|...##########..|..############.|.##############|.###.###.####.#|####.###.#####.|###############|##.#########.##|###.#######.###|####.......####|.##############|..############.|...##########..|..##..####..##.|.##.........##.'],
   ['una tarta', '......+........|......o........|.....###.......|....#####......|...#######.....|..ooooooooo....|..#########....|..#########....|..ooooooooo....|.###########...|.###########...|ooooooooooooo..|#############..|.###########...|...............'],
   ['una regadera', '.........#.....|........###....|.......#####...|......#######..|##....#######..|.##...#######..|..#####.#####..|...######.###..|....####..###..|....#######....|....#######....|....#######....|...#########...|...............|...............'],
+  ['un gorro de lana', '....oo....|...oooo...|....##....|..######..|.########.|.##.##.##.|.########.|.##.##.##.|oooooooooo|oooooooooo'],
+  ['una flor', '..o...o..|.ooo.ooo.|.ooo#ooo.|..o###o..|.ooo#ooo.|.ooo.ooo.|..o.#.o..|....#....|..###....'],
+  ['un caracol', '.....oooo...|...oo....oo.|..o..ooo..o.|..o.o...o.o.|..o.o.o.o.o.|..o..o..o.o.|.#.o...oo.o.|##..oooo.o#.|############'],
+  ['una pera', '....#....|....#oo..|...ooo...|..ooooo..|..ooooo..|.ooooooo.|ooooooooo|ooooooooo|.ooooooo.|..ooooo..'],
+  ['una zanahoria', '.....#.#..|......##..|....#.#...|.....##...|....ooo...|....oooo..|...ooooo..|...oooo...|..ooooo...|..oooo....|.oooo.....|.oo.......'],
+  ['un tulipán', '.o.o.o...|.ooooo...|.ooooo...|..ooo....|...#.....|...#..##.|.#.#.##..|.###.#...|...###...|...#.....|...#.....|...#.....'],
+  ['una maceta', '..oo..oo..|.oooooooo.|.oo+oo+oo.|..oooooo..|....##....|..o.##.o..|...o##o...|.++++++++.|..++++++..|..++++++..'],
+  ['una fresa', '....++....|..++++++..|.oooooooo.|oo#ooo#ooo|oooooooooo|oooo#ooo#o|.oooooooo.|.o#oooo#o.|..oooooo..|...o#oo...|....oo....'],
+  ['un pingüino', '...####...|..######..|.##o##o##.|.###++###.|.##oooo##.|##oooooo##|##oooooo##|##oooooo##|.#oooooo#.|..oooooo..|..++..++..|.+++..+++.'],
+  ['un cactus', '.....#.....|....###....|....###..#.|.#..###.###|###.###.###|###.###.###|###.######.|.######....|....###....|....###....|....###....|ooooooooooo|.ooooooooo.'],
+  ['unas tijeras', '#.........#.|##.......##.|.##.....##..|..##...##...|...##.##....|....###.....|....###.....|...oo.oo....|.oooo.oooo..|oo.oo.oo.oo.|oo.oo.oo.oo.|.oo.....oo..'],
+  ['una mariquita', '.....#.#.....|......#......|....#####....|...##o#o##...|..ooo###ooo..|.oo##o#o##oo.|.oo##o#o##oo.|oooooo#oooooo|oo##oo#oo##oo|oo##oo#oo##oo|.ooooo#ooooo.|..oooo#oooo..'],
+  ['un árbol', '....oooo....|..oooooooo..|.oooooooooo.|oooooooooooo|oooooooooooo|.oooooooooo.|oooooooooooo|oooooooooooo|.oooooooooo.|..oooooooo..|.....##.....|.....##.....|....####....|...######...'],
+  ['un oso', '.##.......##.|####.....####|####ooooo####|.ooooooooooo.|ooo#ooooo#ooo|ooooooooooooo|oooo#####oooo|ooooo###ooooo|.ooooo#ooooo.|..ooooooooo..|.ooooooooooo.|ooooooooooooo|ooo.ooooo.ooo'],
+  ['un reloj', '....#####....|..##ooooo##..|.#oooo#oooo#.|.#oooo#oooo#.|#ooooo#ooooo#|#ooooo#ooooo#|#ooooo####oo#|#oooooooooooo|#ooooooooooo#|.#ooooooooo#.|.#ooooooooo#.|..##ooooo##..|....#####....'],
+  ['una gallina', '...++........|..+##........|..####.......|.+#.##.......|++####.......|.+####....##.|..#####..###.|..##########.|..##########.|...########..|....######...|.....+..+....|....++.++....'],
+  ['un molino', '##....#....##|###...#...###|.###..#..###.|..###.#.###..|...###.###...|....#####....|######o######|....#####....|....#####....|....#####....|...###o###...|...#######...|..####o####..|..###ooo###..|ooooooooooooo'],
+  ['un elefante', '....######.....|..##########...|.############..|.##.#########..|#############..|#############.#|###.##########.|##..#########..|##..#########..|#...##.##..##..|#...##.##..##..|....##.##..##..'],
+  ['una ballena', '..........#..#.|...........##..|..#######..##..|.#########.##..|###.#######....|###########....|############...|.###########...|..##########...|oooooooooooooo.'],
+  ['un camión', '...............|#########......|#########.####.|#########.#o.#.|#########.#oo##|#########.#####|###############|###############|.++.....++.....|.++.....++.....'],
+  ['un helado', '..ooo..|.ooooo.|ooooooo|.ooooo.|.#####.|..###..|..###..|...#...'],
+  ['una sandía', 'oooooooo|oo.ooo.o|.oooooo.|.#oo.o#.|..####..'],
+  ['un pollito', '..oooo..|.oooooo.|.o.oo##.|.oooooo.|oooooooo|oooooooo|.oooooo.|..#..#..'],
+  ['un caramelo', '#..ooo..#|##ooooo##|###ooo###|##ooooo##|#..ooo..#'],
+  ['una bellota', '...#...|.#####.|#######|.ooooo.|.ooooo.|.ooooo.|..ooo..|...o...'],
+  ['un regalo', '..++..++..|...++++...|oooo##oooo|oooo##oooo|##########|oooo##oooo|oooo##oooo|oooo##oooo|oooo##oooo|oooo##oooo'],
+  ['una casita de colores', '.....+.....|....+++....|...+++++...|..+++++++..|.+++++++++.|..ooooooo..|..o##o##o..|..o##o##o..|..ooooooo..|..ooo#ooo..|..ooo#ooo..'],
+  ['un cucurucho', '..+++..|.+++++.|..+++..|.ooooo.|ooooooo|.ooooo.|.#####.|..###..|..###..|..###..|...#...|...#...'],
+  ['un pájaro', '...........|....ooo....|...oo.oo...|..ooooooo++|.oooooooo..|#ooo##ooo..|##o####oo..|.ooooooo...|..o...o....|.++..++....'],
+  ['un pez payaso', '..........|...+++....|..++o+++.#|.+++o++o##|+.++o++o##|++++o++o##|.+++o++o##|..++o+++.#|...+++....'],
+  ['una caseta de perro', '....++....|...++++...|..++++++..|.++++++++.|++++++++++|.#########|.##oooo##.|.##o..o##.|.##o..o##.|##########'],
+  ['un globo', '..oooo....|.oooooo...|oo+ooooo..|o++ooooo..|oooooooo..|oooooooo..|.oooooo...|..oooo....|...##.....|....#.....'],
+  ['un tren', '.##............|.##.....#######|####....#oo#oo#|####....#oo#oo#|###############|###############|#+++#######+++#|+++++.....+++++|.+++.......+++.'],
 ];
 // para validar y elegir: { name, w, h, colors, sol }
 const PIC = PICS.map(([name, s]) => { const rows = s.split('|'), w = rows[0].length, h = rows.length;
@@ -110,14 +143,26 @@ const solvableCache = {};
 // el dibujo con a lo sumo `colors` colores (los de más se juntan con el último) y pistas calculadas
 function picPuzzle(p, colors) { const k = Math.min(colors, p.colors); return withClues({ w: p.w, h: p.h, colors: k, sol: p.sol.map(v => Math.min(v, k)), name: p.name, pic: true }) }
 function picOk(p, colors) { const key = p.name + colors; return solvableCache[key] ?? (solvableCache[key] = lineSolves(picPuzzle(p, colors))) }
-// dibujo que quepa en n×n, lo más grande posible y del color pedido; la semilla elige entre los parecidos
+// dibujos que quepan en n×n, los más grandes posibles y del color pedido
 // (los de los jefes de la historia no salen en niveles normales; strict = sin dibujo del color pedido, null y se genera uno)
-function pickPicture(n, colors, turn, strict) {
+function picPool(n, colors, strict) {
   const ok = PIC.filter(p => Math.max(p.w, p.h) <= n && !Object.values(BOSS_PIC).includes(p.name) && picOk(p, colors)), best = q => q.reduce((a, p) => Math.max(a, Math.max(p.w, p.h)), 0);
   let pool = ok.filter(p => Math.min(p.colors, colors) === colors); if (!pool.length && !strict) pool = ok; if (!pool.length) return null;
   const top = best(pool), near = pool.filter(p => Math.max(p.w, p.h) >= top - 2);
-  if (strict && near.length < 2) return null; // con un solo candidato se repetiría nivel tras nivel
-  return picPuzzle(near[turn % near.length], colors); // por turnos según el nivel: no se repite seguido
+  return strict && near.length < 2 ? null : near; // con un solo candidato se repetiría nivel tras nivel
+}
+function pickPicture(n, colors, turn, strict) { const near = picPool(n, colors, strict); return near && picPuzzle(near[turn % near.length], colors) }
+// dibujo de cada nivel de la historia: de los que caben, el que lleva más tiempo sin salir en ese modo.
+// Se recorre desde el nivel 1 y se guarda, así es determinista y no se repite en niveles cercanos.
+const picMemo = {};
+function picFor(l, mode) {
+  const m = picMemo[mode] || (picMemo[mode] = { upto: 0, last: {}, at: {} });
+  for (; m.upto < l; ) { const k = ++m.upto, p = levelSpec(k, mode);
+    if (!p.picture || (p.boss && BOSS_PIC[p.world])) continue;
+    const pool = picPool(p.n, p.colors, !p.boss); if (!pool) continue;
+    const q = pool.reduce((a, b) => (m.last[b.name] ?? -1) < (m.last[a.name] ?? -1) ? b : a);
+    m.last[q.name] = k; m.at[k] = q }
+  return m.at[l] ? picPuzzle(m.at[l], levelSpec(l, mode).colors) : null;
 }
 
 // ---------- dibujos al azar: manchas suaves y simétricas ----------
@@ -138,7 +183,8 @@ function genPattern(w, h, colors, r) {
   if (fill < .4 || fill > .75 || (colors > 1 && new Set(sol.filter(Boolean)).size < colors)) return null;
   return withClues({ w, h, colors, sol, pic: false });
 }
-const PATTERN_NAMES = ['un azulejo', 'una cenefa', 'un mosaico', 'una vidriera', 'un encaje', 'una celosía', 'un tapiz', 'un bordado'];
+const PATTERN_NAMES = ['un azulejo', 'una cenefa', 'un mosaico', 'una vidriera', 'un encaje', 'una celosía', 'un tapiz', 'un bordado',
+  'una alfombra', 'un cojín', 'un mantel', 'una colcha', 'un pañuelo', 'una greca', 'un tapete'];  // 15: no divide a 7919·2, así niveles alternos también recorren todos
 // tapa con «?» las pistas de algunas líneas mientras el dibujo siga saliendo solo con lógica
 function hideClues(pz, count, r) {
   const lines = [...pz.rows.map((_, i) => ['R', i]), ...pz.cols.map((_, i) => ['C', i])];
@@ -172,13 +218,24 @@ function levelSpec(l, mode = 'facil') {
   return { n: Math.min(15, n), colors, hidden, timer, picture, boss, world: w,
     lives: Math.max(1, M.lives - (has('fewLives') ? 2 : 0)), hints: M.hints, sec: M.sec };
 }
+// tableros de los niveles anteriores del mismo mundo (solo con semilla de historia). En tableros pequeños hay
+// pocos dibujos posibles y salían repetidos seguidos; se recuerdan para no repetirlos.
+const solMemo = {};
+function recentSols(l, mode) {
+  const out = new Set();
+  for (let j = l - 1; Math.floor((j - 1) / WORLD_LEN) === Math.floor((l - 1) / WORLD_LEN); j--)
+    out.add(solMemo[j + '|' + mode] ?? makeLevel(j, mode, j * 7919).sol.join(''));
+  return out;
+}
 function makeLevel(l, mode, seed) {
-  const p = levelSpec(l, mode), r = rng(seed);
+  const p = levelSpec(l, mode), r = rng(seed), story = seed === l * 7919;
   const named = p.boss && PIC.find(q => q.name === BOSS_PIC[p.world]); // jefes con dibujo propio de la historia
-  let pz = named ? picPuzzle(named, p.colors) : p.picture ? pickPicture(p.n, p.colors, Math.floor(l / 2), !p.boss) : null;
-  for (let t = 0; !pz && t < 300; t++) { const g = genPattern(p.n, p.n, p.colors, r); if (g && lineSolves(g)) pz = g }
+  let pz = named ? picPuzzle(named, p.colors) : p.picture ? picFor(l, mode) : null;
+  const avoid = !pz && story && p.n <= 10 ? recentSols(l, mode) : null;
+  for (let t = 0; !pz && t < 300; t++) { const g = genPattern(p.n, p.n, p.colors, r); if (g && lineSolves(g) && !(avoid && avoid.has(g.sol.join('')))) pz = g }
   if (!pz) pz = pickPicture(p.n, p.colors, l); // red de seguridad: siempre hay un dibujo comprobado que cabe
-  if (!pz.pic) pz.name = PATTERN_NAMES[Math.floor(r() * PATTERN_NAMES.length)];
+  if (story) solMemo[l + '|' + mode] = pz.sol.join('');
+  if (!pz.pic) pz.name = PATTERN_NAMES[(seed >>> 0) % PATTERN_NAMES.length]; // por la semilla: niveles y días seguidos cambian de nombre
   pz.hidden = p.hidden ? hideClues(pz, p.hidden, r) : 0;
   return Object.assign(pz, { spec: p, cells: new Array(pz.w * pz.h).fill(0), lives: p.lives, maxLives: p.lives, hints: p.hints,
     mistakes: 0, hintsUsed: 0, seconds: p.timer ? Math.ceil(pz.w * pz.h * p.sec) + 20 : 0 });

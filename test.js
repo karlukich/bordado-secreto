@@ -30,6 +30,10 @@ chk(same(E.makeLevel(77, 'medio', 5).sol, E.makeLevel(77, 'medio', 5).sol), 'det
 // el Ventarrón y Nube solo salen como jefes; dos niveles de dibujo seguidos no repiten dibujo
 for (let l = 1; l <= 330; l++) { const s = E.makeLevel(l, 'medio', l * 7919); if (!s.spec.boss) chk(!['el Ventarrón', 'Nube, la ovejita'].includes(s.name), 'dibujo de jefe en nivel normal ' + l);
   const n = E.makeLevel(l + 2, 'medio', (l + 2) * 7919); if (s.pic && n.pic && !s.spec.boss && !n.spec.boss && s.w === n.w) chk(s.name !== n.name, 'dibujo repetido ' + l) }
+// sin repeticiones cercanas: el mismo dibujo no vuelve en 10 niveles y el mismo tablero generado no vuelve en el mismo mundo
+for (const mode of ['facil', 'medio', 'dificil']) { const seen = {};
+  for (let l = 1; l <= 300; l++) { const s = E.makeLevel(l, mode, l * 7919), k = s.pic ? s.name : s.sol.join(''), at = seen[k];
+    if (at && !s.spec.boss) chk(s.pic ? l - at > 10 : Math.floor((l - 1) / 30) !== Math.floor((at - 1) / 30), `repetido cerca ${mode} ${l} (${s.name}, antes en ${at})`); seen[k] = l } }
 // curva completa: tamaños por mundo y jefes con dibujo, en los 3 modos
 for (const mode of ['facil', 'medio', 'dificil']) for (let l = 1; l <= 330; l++) { const p = E.levelSpec(l, mode);
   if (p.world < 7) chk(p.n <= (p.boss ? 13 : 12), `tapiz gigante antes de tiempo ${mode} ${l}`);

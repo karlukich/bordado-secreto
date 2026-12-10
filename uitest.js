@@ -44,5 +44,5 @@ H.play(5); { const before = +H.$('hints').textContent, filled = st().cells.filte
 H.play(10, true); fillAll(); chk(JSON.parse(H.store['pinta.p.Ana.days']).length === 1, 'racha diaria');
 chk(JSON.parse(H.store['pinta.p.Ana.medals']).includes('first') && JSON.parse(H.store['pinta.p.Ana.medals']).includes('w10'), 'medallas');
 chk(JSON.parse(H.store['pinta.p.Ana.stats']).cells > 0, 'estadística de casillas');
-chk(Object.keys(H.store).every(k => k.startsWith('pinta.')), 'solo claves pinta.*: ' + Object.keys(H.store).filter(k => !k.startsWith('pinta.')));
+chk(Object.keys(H.store).every(k => (k.startsWith('pinta.') || k === 'juegos.current')), 'solo claves pinta.*: ' + Object.keys(H.store).filter(k => !(k.startsWith('pinta.') || k === 'juegos.current')));
 console.log(`fallos: ${fails}`); process.exit(fails ? 1 : 0);

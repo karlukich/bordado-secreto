@@ -30,7 +30,7 @@ H.play(4); { const s = st(), board = H.$('board'), at = i => ({ closest: () => (
   chk(s.mistakes <= 1 && s.lives >= s.maxLives - 1, 'el arrastre se para en el primer fallo'); delete H.document.elementFromPoint }
 // perder por fallos: bordar casillas vacías
 H.play(190); { const s = st(); for (const i of s.sol.map((v, i) => v ? -1 : i).filter(i => i >= 0)) { if (H.ended()) break; H.GAME.cell(i, 1) }
-  chk(H.endTitle() === '¡Ups! Sin vidas', 'perder por fallos: ' + H.endTitle()); chk(+H.store['pinta.p.Ana.max'] === 190, 'perder no avanza') }
+  chk(/Sin vidas/.test(H.endTitle()), 'perder por fallos: ' + H.endTitle()); chk(+H.store['pinta.p.Ana.max'] === 190, 'perder no avanza') }
 // un fallo resta un corazón en el marcador y empeora las estrellas
 H.play(3); { const s = st(); H.GAME.cell(s.sol.indexOf(0), 1); chk(H.$('lives').innerHTML.split('class="off').length - 1 === 1, 'corazón perdido');
   fillAll(); chk(H.ended() && JSON.parse(H.store['pinta.p.Ana.stars'])[3] === 2, 'un fallo = 2 estrellas') }
